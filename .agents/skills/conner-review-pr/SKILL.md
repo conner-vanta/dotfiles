@@ -57,9 +57,10 @@ Do not inflate the review with praise or speculative concerns. If there are no f
 
 ## Inline review comments
 
-When Conner asks for an inline comment, anchor it to the changed line that best shows the problem. Use the priority and merge recommendation above the two paragraphs, for example `**P2 · Blocking**`.
+When Conner asks for an inline comment, anchor it to the changed line that best shows the problem. Put the priority and merge recommendation first, for example `**P2 · Blocking**`, then use these sections in order.
 
-- **Problem** — Write one paragraph of 2–3 sentences. State the defect, how it can happen, and its consequence.
+- **Problem** — Write one paragraph of 2–3 sentences. State the defect and how it can happen.
+- **Impact** — Label the section `**Impact · Low**`, `**Impact · Medium**`, or `**Impact · High**`. Rate the consequence from minor or localized (Low), to material but limited in scope (Medium), to severe or widespread (High). Briefly explain the consequence that supports the rating.
 - **Proposed solution** — Write one paragraph of 2–3 sentences. Describe the expected behavior and a concrete fix. Include a focused regression case when it helps verify the fix.
 
-Use bold labels on separate lines. Add any repository-required attribution after the two paragraphs. When Conner asks for a draft, save it in a pending GitHub review and leave the review unsubmitted. The blocking label conveys the recommendation while the review is pending.
+Use bold labels on separate lines. Add any repository-required attribution after Proposed solution. When Conner asks for a draft, save it in a pending GitHub review and leave the review unsubmitted. The blocking label conveys the recommendation while the review is pending.
