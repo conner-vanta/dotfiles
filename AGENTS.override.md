@@ -9,6 +9,10 @@ preauthorized when needed to complete my requested work, including
 PR babysitting and CI fixes. Do not ask for separate confirmation.
 Run relevant validation and keep Git hooks enabled.
 
+For `conner-vanta/dotfiles`, land requested changes with a normal
+fast-forward push to `main` after the required GitHub check passes on
+the same commit. Use a branch to run the check and skip pull request creation.
+
 # Authentication / Authorization Issues
 
 If you run into any authentication / authorization issues with GitHub, Datadog, or any other service, then load the Ona shell exports and then try again. Usually this means an environment variables isn't set. Loading the shell exports will set the environment variables.
