@@ -1,0 +1,19 @@
+.agents/skills/conner-review-pr/SKILL.md
+  s_b42748ec7be0d3::t_536460d13b07d7 37-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "2ed1cfaadf6be53193b56d156a6681389d2ffaa3",
+  "prompts": {},
+  "sessions": {
+    "s_b42748ec7be0d3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "s_b42748ec7be0d3",
+        "model": "unknown"
+      },
+      "human_author": "Conner S <conner.smith@vanta.com>"
+    }
+  }
+}
