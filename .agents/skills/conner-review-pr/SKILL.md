@@ -34,6 +34,9 @@ Assign every finding both a priority and a merge recommendation:
 - **P2**: material defect or maintainability/performance problem with meaningful impact but limited scope. Mark **blocking** when it should be fixed before merge; otherwise mark **non-blocking** and explain why follow-up is safe.
 - **P3**: low-impact improvement, localized cleanup, or minor test/readability gap. Usually **non-blocking**.
 
+Rate extra internal work as **Low impact** and **Non-blocking** when it has no
+meaningful effect on customers or system reliability.
+
 Also classify the origin of every finding:
 
 - **Introduced by this PR**: absent from the base branch and caused by the proposed change.
