@@ -1,6 +1,6 @@
 ---
 name: conner-review-pr
-description: Perform Conner’s read-only GitHub PR review with verified defects, priority, blocking status, origin, and practical fixes. Use for “review” followed by a PR URL; not for implementing feedback or babysitting.
+description: Review GitHub PRs for Conner and format inline findings when asked. Use for read-only reviews and inline review comments, excluding implementation and babysitting.
 ---
 
 # GitHub pull request review workflow (`review <PR_URL>`)
@@ -54,3 +54,12 @@ List findings first in priority order (**P1**, then **P2**, then **P3**). For ea
 - one or more concrete solution ideas, identifying the recommended approach and relevant tradeoffs when alternatives exist. If the available context is insufficient to recommend a safe fix, state what information is needed rather than guessing.
 
 Do not inflate the review with praise or speculative concerns. If there are no findings, say so explicitly and briefly note any residual risks or verification gaps, such as tests that could not be run. End with a one-line merge recommendation based on the findings.
+
+## Inline review comments
+
+When Conner asks for an inline comment, anchor it to the changed line that best shows the problem. Use the priority and merge recommendation above the two paragraphs, for example `**P2 · Blocking**`.
+
+- **Problem** — Write one paragraph of 2–3 sentences. State the defect, how it can happen, and its consequence.
+- **Proposed solution** — Write one paragraph of 2–3 sentences. Describe the expected behavior and a concrete fix. Include a focused regression case when it helps verify the fix.
+
+Use bold labels on separate lines. Add any repository-required attribution after the two paragraphs. When Conner asks for a draft, save it in a pending GitHub review and leave the review unsubmitted. The blocking label conveys the recommendation while the review is pending.
