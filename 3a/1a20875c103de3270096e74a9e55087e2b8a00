@@ -1,0 +1,23 @@
+.agents/skills/conner-snowplow-batch/SKILL.md
+  s_5038da8f7ea344::t_f752223c072013 8-11,17-21,27-28,31,59-66,183-191
+.agents/skills/conner-ticket-workflow/references/snow.md
+  s_5038da8f7ea344::t_807118f226b9b9 46-47
+README.md
+  s_5038da8f7ea344::t_87ed58aa3143ba 15-18,22-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "3a1a20875c103de3270096e74a9e55087e2b8a00",
+  "prompts": {},
+  "sessions": {
+    "s_5038da8f7ea344": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "s_5038da8f7ea344",
+        "model": "unknown"
+      },
+      "human_author": "Conner S <conner.smith@vanta.com>"
+    }
+  }
+}
