@@ -198,6 +198,12 @@ and [assessment registry](https://github.com/VantaInc/obsidian/blob/main/scripts
   size and Approval Bot eligibility after review fixes or regrouping. Link every
   included ticket in each draft and verify its owner and In Progress or later status.
 
+Keep PR Verification sections concise. Preserve timing tables and report the
+scoped test totals, meaningful regression checks, and material limitations in a
+few short lines. In every before/after timing table, include a signed time
+change column using `100 × (after − before) / before`. Use N/A for a zero or
+missing baseline.
+
 ## 6. Mark each PR ready for review after CI
 
 When I ask you to do a Snowplow batch, I explicitly request that you mark each
