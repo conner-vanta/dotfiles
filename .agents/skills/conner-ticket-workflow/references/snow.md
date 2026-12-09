@@ -43,7 +43,8 @@ auto-approval and also applies to migration PRs that need human review.
 
 Measure the committed branch against its merge base with updated `origin/main`,
 for example with `git diff --find-renames --shortstat origin/main...HEAD`.
-At 1,000 or more, split the work into as many independently verifiable PRs as
+For a batch, follow the [batch grouping and two-PR cap](../../conner-snowplow-batch/SKILL.md#5-group-and-publish-the-batch).
+For an individual ticket at 1,000 or more, split the work into as many independently verifiable PRs as
 needed, each branching from and targeting `main` directly. Recheck the final
 diff before publishing each draft. Confirm GitHub’s count and base with
 `gh pr view <PR> --json additions,deletions,baseRefName`. If GitHub reports an

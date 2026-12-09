@@ -12,14 +12,17 @@ for both PEX and SNOW, including each PR in a Snowplow batch. It bundles the
 from the AI Code Reviews Guru card alongside its architecture diagram examples.
 
 Say “do a batch of tickets from SNOW-1318” or supply the epic’s Jira URL.
-`conner-snowplow-batch` picks three unassigned children by default. Give a
-count to override it, for example “do 5 tickets from SNOW-1318”. “Do more
+`conner-snowplow-batch` keeps picking up unassigned children until the combined
+changes make a substantial multi-ticket batch, the queue runs out, or no more
+work fits. Give an explicit count to limit pickup, for example “do 5 tickets
+from SNOW-1318”. “Keep picking up more” expands the current batch. “Do more
 Snowplow tickets” continues with the same epic, or defaults to SNOW-1320 when
 no epic is in context. The skill assigns the tickets to you, moves them to
 In Progress, and follows the epic and ticket instructions in separate worktrees.
-It normally opens one or two draft PRs grouped by Approval Bot eligibility.
-Every migration PR stays under 1,000 additions plus deletions. Larger batches
-or tickets get additional independent drafts, each targeting `main`.
+It opens one draft for changes likely eligible for Approval Bot and one for
+changes that need human review, using only the groups with changes. Each PR
+targets `main` and stays under 1,000 additions plus deletions. Work that would
+overflow either group carries over to a later batch.
 
 The layout follows the [Agent Skills specification](https://agentskills.io/specification)
 and [creation guidance](https://agentskills.io/skill-creation/best-practices).

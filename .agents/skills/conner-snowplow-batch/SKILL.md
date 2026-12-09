@@ -5,26 +5,30 @@ description: Pick up a batch of unassigned children from a Snowplow epic given b
 
 # Pick up a Snowplow batch
 
-Claim work from the selected epic for the user and delegate implementation and
-verification per ticket. Aim for one or two draft PRs grouped by Approval Bot
-eligibility. Open additional independent drafts whenever the size limit requires it.
+Claim work from the selected Snowplow parent for the user and delegate implementation
+and verification per ticket. Combine changes from multiple tickets into a substantial
+batch. Publish at most two PRs, one per Approval Bot eligibility group, each with
+fewer than 1,000 additions plus deletions.
 This skill authorizes delegation when invoked;
 creating or editing the skill does not start a batch.
 
 ## 1. Establish the batch
 
-- Use the requested positive integer as the batch size. If omitted, default to
-  **3** and state that choice. “More” means a new batch of unassigned tickets,
-  not resuming tickets already assigned to the user.
+- Honor an explicit ticket count. Without a count, pick up work in waves as agent
+  slots become available. Judge batch size from the verified code changes.
+  If the first wave yields exceptions, blockers, or a small patch, keep picking
+  up eligible tickets for the same batch. “Keep picking up more” extends the
+  batch in progress. After a batch is finished, “more” starts another batch.
 - Extract the epic key from the request or its Jira browse URL. For “more” without a new epic, reuse
   the epic from the current batch. Default to SNOW-1320 when no epic is specified
   or established. The numeric part of an issue key is never a batch size.
 - Set `snow_epic` to the resolved key (format `SNOW-<digits>`). Read it with
   `acli jira workitem view "$snow_epic" --fields issuetype,summary,description --json`.
-  Verify it is a Snowplow epic and read its migration instructions and references.
+  Verify it is a Snowplow epic or a migration story with direct subtasks and
+  read its migration instructions and references.
   If the supplied epic is invalid or inaccessible, report the issue. Use the
   verified key throughout selection, claims, delegation, and PRs. State the
-  epic and batch size before searching.
+  parent and requested count or open-ended pickup before searching.
 - Read the sibling `conner-ticket-workflow/SKILL.md`, its `references/snow.md`,
   and `conner-pr-workflow/SKILL.md` for the required reviews before draft creation.
   Confirm git, authenticated `acli`, subagent tools, and the repository’s required
@@ -52,10 +56,14 @@ description’s `Test files found` field; if still unknown, rank after known cou
 and report it as unknown. For other epics, follow any ordering in the epic
 instructions, then use ascending numeric issue key as the tie-breaker or default.
 
-Take up to the requested batch size. Show keys, summaries, and any file counts before
-assignment as a progress update; no additional confirmation is needed.
-If fewer are eligible, take the available candidates and report the shortfall.
-If none qualify, report that and stop without creating branches or subagents.
+Show each wave's keys, summaries, and file counts before assignment. For an
+explicit count, stop claiming when that count is reached and report any shortfall.
+For open-ended pickup, inspect the next candidates' paths and likely diffs before
+claiming. Prefer whole tickets that fit the remaining room in their eligibility
+group. Recheck estimates against the actual combined diff after each wave.
+Stop when the groups contain substantial multi-ticket work, the eligible queue
+is exhausted, or no further compatible ticket fits. If the initial queue is
+empty, report that and stop. If it empties later, finish the work already claimed.
 On search/authentication failure, follow the override’s authentication recovery;
 if still blocked, report the error rather than treating it as an empty backlog.
 
@@ -172,11 +180,15 @@ and [assessment registry](https://github.com/VantaInc/obsidian/blob/main/scripts
   changes, lockfiles, TypeScript, and Bazel files. Check current workflow preflight
   requirements and record the assessment for each final diff. The live workflow makes the
   actual decision after the draft is ready.
-- Start with one draft per nonempty group. Apply the [migration PR size limit](../conner-ticket-workflow/references/snow.md#migration-pr-size)
-  to **both** groups. Split at ticket boundaries first. If a single ticket is
-  too large, split it by independently testable workspaces or sets of files.
-  Include the dependencies and configuration each slice needs to pass on its
-  own. Account for every ticket’s full scope across its drafts.
+- Finish selection and grouping before publishing. Combine all compatible
+  tickets in one PR when they share an eligibility group. Use a second PR
+  only when both groups have changes. Measure each complete branch against
+  its merge base, counting additions plus deletions including generated files.
+  At 1,000 lines or more, defer whole tickets from that group to a later batch
+  and consider smaller candidates. Report deferred work and its actual Jira
+  status. Apply this two-PR cap even when an explicit ticket count was given.
+  When expanding a batch with an existing draft, update that group's draft
+  and repeat verification and reviews on the combined diff.
 - Assemble each PR on its own branch from updated `main` and target `main`
   directly. Each must build, pass its checks, and be mergeable in any order.
   If a change cannot be divided into independently valid PRs under the cap,
