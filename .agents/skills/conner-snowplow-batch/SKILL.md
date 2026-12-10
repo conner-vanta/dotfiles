@@ -58,11 +58,14 @@ instructions, then use ascending numeric issue key as the tie-breaker or default
 
 Show each wave's keys, summaries, and file counts before assignment. For an
 explicit count, stop claiming when that count is reached and report any shortfall.
-For open-ended pickup, inspect the next candidates' paths and likely diffs before
-claiming. Prefer whole tickets that fit the remaining room in their eligibility
-group. Recheck estimates against the actual combined diff after each wave.
-Stop when the groups contain substantial multi-ticket work, the eligible queue
-is exhausted, or no further compatible ticket fits. If the initial queue is
+For open-ended pickup, prefer a larger batch while the combined PR has a high
+chance of Approval Bot approval. Before claiming another wave, inspect each
+candidate's paths and likely diff against the live policy in step 5. Keep adding
+whole tickets while their changes fit the size limit and the bot is likely to
+cover the complete diff, even if the batch is already substantial. Recheck the
+actual diff after each wave. Keep uncertain or human-review work in its own group.
+Stop expanding the bot-eligible PR when the queue is exhausted or no further
+ticket fits without reducing that confidence. If the initial queue is
 empty, report that and stop. If it empties later, finish the work already claimed.
 On search/authentication failure, follow the override’s authentication recovery;
 if still blocked, report the error rather than treating it as an empty backlog.
