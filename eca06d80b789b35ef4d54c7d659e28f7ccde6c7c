@@ -1,0 +1,19 @@
+.agents/skills/conner-snowplow-batch/SKILL.md
+  s_b1acb19d18cfee::t_35b58717b4efba 204-211
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "eca06d80b789b35ef4d54c7d659e28f7ccde6c7c",
+  "prompts": {},
+  "sessions": {
+    "s_b1acb19d18cfee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "s_b1acb19d18cfee",
+        "model": "unknown"
+      },
+      "human_author": "Conner S <conner.smith@vanta.com>"
+    }
+  }
+}
