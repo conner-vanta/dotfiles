@@ -20,3 +20,8 @@ If you run into any authentication / authorization issues with GitHub, Datadog, 
 # Pull request labels
 
 Do not add the `requires-human-review` label to any pull request.
+
+# Pull request coverage comments
+
+When linking to retained coverage in an inline comment on a removed test, use
+the exact name of each retained test as the text of its GitHub permalink.
