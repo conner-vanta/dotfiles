@@ -23,7 +23,7 @@ Do not add the `requires-human-review` label to any pull request.
 
 # Pull request coverage comments
 
-Start each inline comment on a removed test with “This coverage removed in this
+Start each inline comment on a removed test with “The coverage removed in this
 test is still exercised in” followed by a GitHub permalink for each retained
 test. Use the exact test name as the link text. When the linked test names need
 more context, append ` - ` and one sentence explaining what the tests exercise.
