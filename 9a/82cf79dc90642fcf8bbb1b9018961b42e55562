@@ -1,0 +1,19 @@
+AGENTS.override.md
+  s_de12b39e065c06::t_afdc57763b55c6 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "9a82cf79dc90642fcf8bbb1b9018961b42e55562",
+  "prompts": {},
+  "sessions": {
+    "s_de12b39e065c06": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a265b8-0dc4-7892-8bc1-97e2a4b53c77",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Conner S <conner.smith@vanta.com>"
+    }
+  }
+}
