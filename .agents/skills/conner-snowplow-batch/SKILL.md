@@ -201,6 +201,14 @@ and [assessment registry](https://github.com/VantaInc/obsidian/blob/main/scripts
   size and Approval Bot eligibility after review fixes or regrouping. Link every
   included ticket in each draft and verify its owner and In Progress or later status.
 
+For batches under [SNOW-127](https://vanta.atlassian.net/browse/SNOW-127),
+including batches picked up from its child stories, post one concise GitHub
+inline comment on the deleted declaration of each removed test after opening
+the draft and before marking it ready. Explain which behavior is still covered
+and link directly to the equivalent retained test or tests using commit-SHA
+permalinks with line anchors. If an obsolete test has no replacement, explain
+why its coverage is no longer needed in its inline comment.
+
 Keep PR Verification sections concise. Preserve timing tables and report the
 scoped test totals, meaningful regression checks, and material limitations in a
 few short lines. In every before/after timing table, include a signed time
